@@ -3,7 +3,7 @@ class_name YggdrasilBrowser
 extends Control
 
 const Yggdrasil = preload("res://addons/yggdrasil/scripts/shared/yggdrasil.gd")
-const FuzzySearch = Yggdrasil.FuzzySearch
+const YggdrasilFuzzySearch = Yggdrasil.YggdrasilFuzzySearch
 
 @export var main_screen: YggdrasilMainScreen
 
@@ -25,7 +25,7 @@ const FuzzySearch = Yggdrasil.FuzzySearch
 @export var new_tree_shortcut: Shortcut
 @export var duplicate_shortcut: Shortcut
 
-var _fuzzy: FuzzySearch = FuzzySearch.new()
+var _fuzzy: YggdrasilFuzzySearch = YggdrasilFuzzySearch.new()
 
 enum MenuOption {
 	CREATE_ITEM,
@@ -214,7 +214,7 @@ func _on_search_text_changed(new_text: String):
 			uids.append(tree_uid)
 
 	var targets = PackedStringArray(uids.map(func(uid: int) -> String: return uid_to_item[uid].get_text(0)))
-	var results: Array[FuzzySearch.FuzzySearchResult] = []
+	var results: Array[YggdrasilFuzzySearch.YggdrasilFuzzySearchResult] = []
 	_fuzzy.search_all(targets, results)
 
 	var result: Array[TreeItem] = []

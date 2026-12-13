@@ -3,7 +3,7 @@ class_name PrefabPanelEditor
 extends Control
 
 const Yggdrasil = preload("res://addons/yggdrasil/scripts/shared/yggdrasil.gd")
-const FuzzySearch = Yggdrasil.FuzzySearch
+const YggdrasilFuzzySearch = Yggdrasil.YggdrasilFuzzySearch
 
 signal changed
 
@@ -22,7 +22,7 @@ const ICON_CENTER_SIZE = Vector2(42, 42)
 var editor: YggdrasilEditor
 
 var _icons_cache: Dictionary[String, Texture2D] = {}
-var _fuzzy: FuzzySearch = FuzzySearch.new()
+var _fuzzy: YggdrasilFuzzySearch = YggdrasilFuzzySearch.new()
 
 func _ready():
 	filter.text_changed.connect(_on_filter_text_changed)
@@ -115,7 +115,7 @@ func _on_filter_text_changed(new_text: String):
 		id_to_text[i] = prefab.node_name
 
 	var targets = PackedStringArray(ids.map(func(id: int) -> String: return id_to_text[id]))
-	var results: Array[FuzzySearch.FuzzySearchResult] = []
+	var results: Array[YggdrasilFuzzySearch.YggdrasilFuzzySearchResult] = []
 	_fuzzy.search_all(targets, results)
 
 	var result: Array[int] = []
